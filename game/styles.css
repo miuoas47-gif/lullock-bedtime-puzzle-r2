@@ -1,0 +1,69 @@
+/* Lullock — soft dusk palette that stays readable as it darkens. */
+:root {
+  --dim: 0;               /* 0 = bright dusk, 1 = deep night; set from JS */
+  --ink: #e8e2d4;
+  --ink-soft: #c9c2ae;
+  --accent: #e9c46a;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  min-height: 100vh;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse 90% 70% at 50% 38%,
+      rgb(58, 52, 96) 0%,
+      rgb(38, 34, 66) 46%,
+      rgb(18, 17, 38) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 1.2s ease;
+  overflow-x: hidden;
+}
+body.night {
+  background:
+    radial-gradient(ellipse 90% 70% at 50% 38%,
+      rgb(24, 22, 48) 0%,
+      rgb(14, 13, 30) 52%,
+      rgb(6, 6, 16) 100%);
+}
+#garden { width: min(96vw, 920px); padding: 18px 12px 26px; text-align: center; }
+.hud h1 {
+  margin: 0;
+  font-weight: 400;
+  font-size: clamp(30px, 5vw, 44px);
+  letter-spacing: 0.35em;
+  text-indent: 0.35em;
+  color: var(--ink);
+}
+.tagline { margin: 4px 0 0; font-style: italic; color: var(--ink-soft); font-size: 15px; }
+.stage { position: relative; width: min(92vw, 640px); margin: 10px auto 0; aspect-ratio: 1; }
+#canvas { width: 100%; height: 100%; display: block; border-radius: 50%; cursor: grab; touch-action: none; }
+#canvas:active { cursor: grabbing; }
+.breath {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  pointer-events: none;
+}
+.halo {
+  width: 120px; height: 120px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(233, 196, 106, 0.55) 0%, rgba(233, 196, 106, 0.12) 60%, rgba(233, 196, 106, 0) 72%);
+  transform: scale(1);
+}
+#breath-word { margin: 18px 0 0; font-size: 26px; letter-spacing: 0.18em; color: var(--ink); text-shadow: 0 0 14px rgba(6, 6, 16, 0.9), 0 1px 6px rgba(6, 6, 16, 0.9); }
+.breath-count { margin: 6px 0 0; font-size: 14px; color: var(--ink-soft); font-style: italic; text-shadow: 0 0 10px rgba(6, 6, 16, 0.9), 0 1px 4px rgba(6, 6, 16, 0.9); }
+.goodnight {
+  position: absolute; left: 0; right: 0; top: 46%;
+  margin: 0; font-size: clamp(26px, 4.5vw, 38px); font-style: italic;
+  letter-spacing: 0.12em; color: var(--ink);
+}
+.hidden { display: none; }
+.hud .progress { margin: 12px 0 0; font-size: 15px; color: var(--ink-soft); }
+.hud .hint { margin: 6px 0 0; font-size: 13px; font-style: italic; color: var(--ink-soft); opacity: 0.8; }
+#guide { margin: 12px 0 0; font-size: 16px; line-height: 1.5; color: var(--ink); }
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: 0.01ms !important; }
+}
