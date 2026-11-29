@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lullock — a bedtime puzzle that dims you to sleep</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="garden" aria-label="Lullock night garden puzzle">
+  <header class="hud">
+    <h1>Lullock</h1>
+    <p class="tagline">a bedtime puzzle that dims you to sleep</p>
+  </header>
+  <div class="stage">
+    <canvas id="canvas" width="880" height="880" aria-label="Three slow rings of the night garden"></canvas>
+    <div id="breath" class="breath hidden" aria-live="polite">
+      <div id="halo" class="halo"></div>
+      <p id="breath-word">breathe in</p>
+      <p id="breath-count" class="breath-count"></p>
+    </div>
+    <p id="goodnight" class="goodnight hidden">goodnight &mdash; sleep well</p>
+  </div>
+  <footer class="hud">
+    <p id="guide">Drag a ring slowly, or use &larr; &rarr; to turn the chosen ring. Guide each wandering light home.</p>
+    <p id="progress" class="progress">lights home: 0 of 9 &middot; the garden is still bright</p>
+    <p class="hint">No score. No timer. Nothing to fail. Just turn, settle, and dim.</p>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
